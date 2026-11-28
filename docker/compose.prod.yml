@@ -21,7 +21,7 @@ services:
                 condition: service_started
         networks: [appnet]
         healthcheck:
-            test: ["CMD-SHELL", "SCRIPT_NAME=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 || exit 1"]
+            test: ["CMD-SHELL", "SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_URI=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q '^pong'"]
             interval: 20s
             timeout: 5s
             retries: 10
